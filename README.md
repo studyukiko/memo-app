@@ -1,7 +1,15 @@
-# Vue 3 + Vite
+## 本アプリについて
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+ToDoリストとメモを一体化したWebアプリです。「どこに書いたか忘れる」「未完了のタスクが埋もれる」といった課題を解消するため、作成してすぐに使えるようにシンプルな構成にしています。
 
-## Recommended IDE Setup
+## 使用技術
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar)
+- フロントエンド：Vue.js（Vite）
+- データベース：Firebase Realtime Database
+- アイコン：Font Awesome
+- ホスティング：Firebase Hosting
+
+## 工夫した点
+
+- **持ち越し日数の可視化**：未完了のまま経過した日数に応じてバッジを切り替え、どれくらい先延ばしになっているかを一目で把握できるようにしました。
+- **ToDoとメモの分離・タスクへの切替**：タスクほどではないものの残しておきたい思いつきをメモとして分け、整理したタイミングでToDo化できるようにしました。
