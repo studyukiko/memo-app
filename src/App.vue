@@ -97,7 +97,7 @@ const deleteItem = (id) => {
     <ItemInput @add-item="addItem" />
 
     <section class="section-box">
-      <h2>✅ 今日のToDo</h2>
+      <h2><i class="fa-solid fa-circle-check"></i> 今日のToDo</h2>
       <p v-if="activeTodos.length === 0" class="empty-msg">
         未完了のToDoはありません
       </p>
@@ -112,7 +112,7 @@ const deleteItem = (id) => {
     </section>
 
     <section class="section-box">
-      <h2>📌 残っているメモ</h2>
+      <h2><i class="fa-solid fa-pencil"></i> 残っているメモ</h2>
       <p v-if="activeMemos.length === 0" class="empty-msg">
         残っているメモはありません
       </p>

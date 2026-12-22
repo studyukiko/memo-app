@@ -54,11 +54,18 @@ const statusClass = computed(() => {
   return "card-fresh"; // 今日追加したもの(0日、白表示)
 });
 
-// 経過日数バッジの文言を返却
+// 経過日数の文言を返却
 const badgeText = computed(() => {
-  if (diffDays.value >= 3) return `🔥 ${diffDays.value}日持ち越し`;
-  if (diffDays.value >= 1) return `⚠️ 昨日から持ち越し`;
-  return "✨ 今日追加";
+  if (diffDays.value >= 3) return `${diffDays.value}日持ち越し`;
+  if (diffDays.value >= 1) return `昨日から持ち越し`;
+  return "今日追加";
+});
+// 経過日数バッジを返却
+const badgeIcon = computed(() => {
+  if (diffDays.value >= 3) return "fa-solid fa-fire icon-danger";
+  if (diffDays.value >= 1)
+    return "fa-solid fa-triangle-exclamation icon-warning";
+  return "fa-solid fa-circle-plus icon-fresh";
 });
 </script>
 
@@ -76,7 +83,9 @@ const badgeText = computed(() => {
         @change="emit('toggle-done', item.id)"
         class="checkbox"
       />
-      <span v-else class="pin-icon">📌</span>
+      <span v-else class="pin-icon"
+        ><i class="fa-solid fa-pen-to-square"></i
+      ></span>
 
       <!-- ★ 編集中なら入力欄、普段は文字を表示 （自分用メモ：blurはフォークリフトが外れた時） -->
       <input
@@ -98,9 +107,9 @@ const badgeText = computed(() => {
 
     <!-- 右側：ToDoなら日数バッジ、メモならToDo化ボタン -->
     <div class="card-right">
-      <span v-if="item.type === 'todo'" class="status-badge">{{
-        badgeText
-      }}</span>
+      <span v-if="item.type === 'todo'" class="status-badge">
+        <i :class="badgeIcon"></i> {{ badgeText }}</span
+      >
       <button
         v-else
         type="button"
@@ -115,7 +124,7 @@ const badgeText = computed(() => {
         @click="emit('delete-item', item.id)"
         class="del-btn"
       >
-        ×
+        <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
   </div>
@@ -140,13 +149,22 @@ const badgeText = computed(() => {
 .card-fresh {
   background-color: #ffffff;
 }
+.icon-fresh {
+  color: #2f9e44;
+}
 .card-warning {
   background-color: #fff3bf;
   border-color: #e6d27a;
 }
+.icon-warning {
+  color: #e67700;
+}
 .card-danger {
   background-color: #ffa8a8;
   border-color: #e07a7a;
+}
+.icon-danger {
+  color: #e03131;
 }
 
 .edit-input {
@@ -197,7 +215,7 @@ const badgeText = computed(() => {
   background: transparent;
   border: none;
   color: #777;
-  font-size: 1.1rem;
+  font-size: 0.7rem;
   cursor: pointer;
 }
 </style>
